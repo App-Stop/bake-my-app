@@ -7,6 +7,7 @@ import { SiteNav } from './SiteNav'
 import { Footer } from './sections/Closing'
 import { ContactExpert, Pricing } from './sections/Pricing'
 import { asset } from './styles'
+import { useModals } from './useModals'
 
 const COMPARISON = [
   ['Locations', '1', 'Up to 3', 'Unlimited'],
@@ -142,6 +143,7 @@ const STEPS = [
 ]
 
 function GetStarted({ planState }) {
+  const { openDemo } = useModals()
   const trialDays = trialDaysOf(planState.plans)
   return (
     <section aria-labelledby="steps-title" className="pricing-steps mx-auto flex h-[calc(545*var(--u))] w-full max-w-[calc(1920*var(--u))] flex-col items-center px-[calc(160*var(--u))]">
@@ -161,9 +163,9 @@ function GetStarted({ planState }) {
           <Link to={planHref(planState, 'growth', 'year')} className="flex items-center gap-[calc(8*var(--u))] rounded-full bg-primary px-[calc(32*var(--u))] py-[calc(16*var(--u))] text-[length:calc(16*var(--u))] font-semibold text-white">
             Start for Free <img src={asset('pricing-page/arrow-small-white.svg')} alt="" width={20} height={20} className="h-[calc(20*var(--u))] w-[calc(20*var(--u))]" />
           </Link>
-          <Link to={ROUTES.demoMobile} className="flex items-center gap-[calc(8*var(--u))] rounded-full border-[1.5px] border-primary px-[calc(32*var(--u))] py-[calc(16*var(--u))] text-[length:calc(16*var(--u))] font-semibold text-primary">
+          <button type="button" onClick={openDemo} className="flex items-center gap-[calc(8*var(--u))] rounded-full border-[1.5px] border-primary px-[calc(32*var(--u))] py-[calc(16*var(--u))] text-[length:calc(16*var(--u))] font-semibold text-primary">
             Try a live bakery app <img src={asset('pricing-page/arrow-small-purple.svg')} alt="" width={20} height={20} className="h-[calc(20*var(--u))] w-[calc(20*var(--u))]" />
-          </Link>
+          </button>
         </div>
         <p className="text-[length:calc(13*var(--u))] text-[#68667b]">{trialDays}-day free trial. Cancel anytime.</p>
       </div>

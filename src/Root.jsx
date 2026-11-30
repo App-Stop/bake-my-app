@@ -11,6 +11,7 @@ import { MobileAppDemo } from './landing/demo/MobileAppDemo.jsx'
 import { StaffDemo } from './landing/demo/StaffDemo.jsx'
 import { WebsiteDemo } from './landing/demo/WebsiteDemo.jsx'
 import { ModalsProvider } from './landing/modals.jsx'
+import { DemoOnboardingPage } from './onboarding/DemoOnboardingPage.jsx'
 import { ROUTES, usePathname } from './router'
 
 const PAGES = {
@@ -19,6 +20,7 @@ const PAGES = {
   [ROUTES.checkout]: { Page: CheckoutPage, title: 'Bake My App — Checkout' },
   [ROUTES.checkoutSuccess]: { Page: CheckoutSuccessPage, title: 'Bake My App — Welcome aboard' },
   [ROUTES.home]: { Page: LandingPage, title: 'Bake My App — Your café, beautifully baked' },
+  [ROUTES.demoSetup]: { Page: DemoOnboardingPage, title: 'Bake My App — Set up your demo' },
   [ROUTES.comingSoon]: { Page: ComingSoonPage, title: 'Bake My App — Coming soon' },
   [ROUTES.demoMobile]: { Page: MobileAppDemo, title: 'Bake My App — Customer app demo' },
   [ROUTES.demoWebsite]: { Page: WebsiteDemo, title: 'Bake My App — Customer website demo' },

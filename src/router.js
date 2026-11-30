@@ -6,6 +6,7 @@ export const ROUTES = {
   checkout: '/checkout',
   checkoutSuccess: '/checkout/success',
   contact: '/contact',
+  demoSetup: '/app',
   comingSoon: '/coming-soon',
   demoMobile: '/demo/mobile-app',
   demoWebsite: '/demo/website',

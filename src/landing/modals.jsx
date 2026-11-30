@@ -23,7 +23,8 @@ export function ModalsProvider({ children }) {
   const value = useMemo(
     () => ({
       openPromo: () => show('promo'),
-      openDemo: () => show('demo'),
+      openDemo: () => navigate(ROUTES.demoSetup),
+      openDemoPicker: () => show('demo'),
       openExitOffer: () => show('exit-offer'),
       close,
     }),

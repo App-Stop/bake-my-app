@@ -68,7 +68,7 @@ export function Pill({ to, onClick, variant = 'primary', size = 'md', arrow = fa
   )
 }
 
-/** "Launch Demo" CTA: opens the "preview a demo" picker. */
+/** "Launch Demo" CTA: opens shop onboarding before the demo picker. */
 export function DemoPill({ label = 'Launch Demo', ...props }) {
   const { openDemo } = useModals()
   return (

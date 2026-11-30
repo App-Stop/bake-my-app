@@ -55,6 +55,17 @@ export function setDemoBrandColor(color) {
   listeners.forEach((listener) => listener())
 }
 
+/** Apply the onboarding logo and color to all four previews before opening the picker. */
+export function setDemoBrand(setup) {
+  snapshot = { color: presetColor(setup.brandColor), logo: setup.shop.logo ?? null }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...readSaved(), ...setup, brandColor: snapshot.color }))
+  } catch {
+    // Storage unavailable: continue to the demo picker.
+  }
+  listeners.forEach((listener) => listener())
+}
+
 /** CSS variables that theme a demo (storefront `--brand*` and the demo chrome's primary) in `color`. */
 export function brandTheme(color) {
   const light = `color-mix(in oklab, ${color} 8%, white)`
