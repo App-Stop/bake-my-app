@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { Honeypot } from '../components/Honeypot'
 import { Link } from '../components/Link'
 import { api } from '../lib/api'
+import { track } from '../lib/track'
 import { readUtm } from '../lib/utm'
 import { ROUTES, DEMO_ROUTES, navigate } from '../router'
 import { asset } from './styles'
@@ -23,7 +24,10 @@ export function ModalsProvider({ children }) {
   const value = useMemo(
     () => ({
       openPromo: () => show('promo'),
-      openDemo: () => navigate(ROUTES.demoSetup),
+      openDemo: () => {
+        track('demo_started')
+        navigate(ROUTES.demoSetup)
+      },
       openDemoPicker: () => show('demo'),
       openExitOffer: () => show('exit-offer'),
       close,

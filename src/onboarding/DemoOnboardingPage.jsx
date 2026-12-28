@@ -4,6 +4,7 @@ import { setDemoBrand, useDemoBrand } from '../landing/demo/demoBrand'
 import { useModals } from '../landing/useModals'
 import { readableTextOn } from '../lib/color'
 import { readSavedContact } from '../lib/savedContact'
+import { track } from '../lib/track'
 import { OnboardingScreen } from './OnboardingScreen'
 
 /** Shop setup for the public demos, independent of the bakery owner panel. */
@@ -22,6 +23,7 @@ export function DemoOnboardingPage() {
     setBrandColor: (brandColor) => setState((previous) => ({ ...previous, brandColor })),
   }
   const continueToDemos = () => {
+    track('demo_launched')
     setDemoBrand({
       ...state,
       shop: { ...state.shop, name: state.shop.name.trim(), email: state.shop.email.trim(), phone: state.shop.phone.trim() },
